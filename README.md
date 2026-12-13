@@ -1,14 +1,22 @@
-# NoteKeeper
+# 📝 NoteKeeper
 
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![Angular 22](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
-[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
-[![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-512BD4?logo=dotnet&logoColor=white)](https://learn.microsoft.com/ef/core/)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-85EA2D?logo=swagger&logoColor=black)](https://www.openapis.org/)
-[![Lucide](https://img.shields.io/badge/Lucide-F56565?logo=lucide&logoColor=white)](https://lucide.dev/)
+<p align="center">
+  Aplicação web para gerenciamento de notas e categorias, com autenticação de usuários, organização de informações e controle de acesso aos dados.
+</p>
 
-## 📌 Apresentação
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
+  <img src="https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white" alt="Angular 22">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+  <img src="https://img.shields.io/badge/Entity_Framework_Core-512BD4?logo=dotnet&logoColor=white" alt="Entity Framework Core">
+  <img src="https://img.shields.io/badge/OpenAPI-85EA2D?logo=swagger&logoColor=black" alt="OpenAPI">
+  <img src="https://img.shields.io/badge/Lucide-F56565?logo=lucide&logoColor=white" alt="Lucide">
+</p>
+
+---
+
+## 📌 Sobre o projeto
 
 O **NoteKeeper** é uma aplicação web de anotações desenvolvida como projeto de portfólio. Ela permite que cada usuário registre notas, organize-as por categorias e encontre informações por meio de filtros e busca.
 
@@ -26,7 +34,7 @@ A solução é composta por um front-end Angular e uma API ASP.NET Core, com per
 
 ## 📋 Requisitos funcionais e regras de negócio
 
-### Autenticação e sessão
+### 🔐 Autenticação e sessão
 
 **Requisitos funcionais**
 
@@ -35,31 +43,31 @@ A solução é composta por um front-end Angular e uma API ASP.NET Core, com per
 - Manter a sessão no navegador e permitir sair da aplicação.
 - Disponibilizar dados do usuário atual pela API.
 
-**Regras**
+**Regras de negócio**
 
 - Nome e e-mail são obrigatórios; o e-mail deve ser válido e único.
 - A senha deve conter pelo menos 8 caracteres, um número e um caractere especial.
 - Cinco tentativas inválidas consecutivas de login podem provocar um bloqueio temporário de cinco minutos.
 - O login emite um JWT com validade configurada em 60 minutos por padrão.
 - O cliente persiste os dados da sessão em `localStorage` e envia o token no cabeçalho `Bearer` das requisições HTTP. Ao carregar a sessão, verifica os dados esperados e descarta sessões com token expirado. A API valida o JWT em cada requisição.
-- A ação “Sair” do front-end remove a sessão local e direciona para o login. Ela não chama o endpoint de logout da API.
+- A ação "Sair" do front-end remove a sessão local e direciona para o login. Ela não chama o endpoint de logout da API.
 - A API disponibiliza `POST /auth/logout` para revogar o token atual. Depois que a revogação é persistida, as requisições seguintes com esse token são recusadas, sem esperar sua expiração natural; o registro de revogação é mantido até a expiração do token. A autorização exige autenticação por padrão; cadastro e login são públicos.
 - As operações de notas e categorias usam a identidade do usuário autenticado para limitar o acesso aos próprios dados.
 
-### Categorias
+### 🗂️ Categorias
 
 **Requisitos funcionais**
 
 - Cadastrar, listar, consultar, editar e excluir categorias.
 
-**Regras**
+**Regras de negócio**
 
 - O título deve conter entre 2 e 100 caracteres.
 - O título é removido de espaços nas extremidades e normalizado para comparação. Não podem existir títulos iguais para o mesmo usuário, desconsiderando maiúsculas e minúsculas.
 - Uma nota só pode ser associada a categorias pertencentes ao mesmo usuário.
 - Ao excluir uma categoria, suas associações com notas são removidas; as notas permanecem.
 
-### Notas
+### 📝 Notas
 
 **Requisitos funcionais**
 
@@ -67,7 +75,7 @@ A solução é composta por um front-end Angular e uma API ASP.NET Core, com per
 - Associar uma nota a nenhuma, uma ou várias categorias.
 - Filtrar a listagem por categorias e buscar por título ou descrição.
 
-**Regras**
+**Regras de negócio**
 
 - O título deve conter entre 2 e 100 caracteres e é único por usuário, desconsiderando espaços nas extremidades e diferenças entre maiúsculas e minúsculas.
 - A descrição é opcional e limitada a 300 caracteres.
@@ -76,7 +84,9 @@ A solução é composta por um front-end Angular e uma API ASP.NET Core, com per
 - Ao filtrar por várias categorias, a API retorna notas associadas a todas as categorias selecionadas.
 - A busca por título e descrição é feita no cliente sobre as notas já carregadas e não diferencia maiúsculas de minúsculas. Ela pode ser usada junto do filtro por categorias.
 
-## 🧰 Tecnologias utilizadas
+---
+
+## 🛠️ Tecnologias utilizadas
 
 ### Front-end
 
@@ -98,7 +108,11 @@ A solução é composta por um front-end Angular e uma API ASP.NET Core, com per
 
 - xUnit e Moq nos projetos de teste do back-end.
 
-## 🗂️ Organização das pastas
+---
+
+## 🏗️ Arquitetura e organização das pastas
+
+O projeto está organizado em duas partes principais: front-end e back-end.
 
 ```text
 client/
@@ -123,12 +137,14 @@ server/
 └── dotnet-tools.json      # Ferramenta local dotnet-ef
 ```
 
+---
+
 ## 🧭 Páginas e rotas do front-end
 
 As rotas são configuradas em `client/src/app/app.config.ts`.
 
 | Rota | Página |
-| --- | --- |
+|---|---|
 | `/` | Página inicial; o conteúdo varia conforme a sessão |
 | `/auth/cadastro` | Cadastro de usuário |
 | `/auth/login` | Login |
@@ -141,12 +157,14 @@ As rotas são configuradas em `client/src/app/app.config.ts`.
 | `/notas/detalhes/:notaId` | Detalhes da nota |
 | `/notas/editar/:notaId` | Edição da nota |
 
+---
+
 ## 🔌 Endpoints da API
 
 Os endpoints da API são protegidos por autenticação, exceto cadastro e login. Os endpoints de documentação OpenAPI são públicos.
 
 | Método | Rota | Acesso | Descrição |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | `POST` | `/auth/cadastro` | Público | Cadastra um usuário |
 | `POST` | `/auth/login` | Público | Autentica e retorna um JWT |
 | `GET` | `/auth/me` | Autenticado | Obtém os dados do usuário atual |
@@ -156,13 +174,17 @@ Os endpoints da API são protegidos por autenticação, exceto cadastro e login.
 | `GET`, `POST` | `/notas` | Autenticado | Lista ou cria notas |
 | `GET`, `PUT`, `DELETE` | `/notas/{id}` | Autenticado | Consulta, edita ou exclui uma nota |
 
-O filtro de notas aceita vários `categoriaIds` na query string. Exemplo para consultar notas que estejam associadas às duas categorias:
+O filtro de notas aceita vários `categoriaIds` na query string.
+
+Exemplo para consultar notas que estejam associadas às duas categorias:
 
 ```http
 GET /notas?categoriaIds=<id-da-categoria-1>&categoriaIds=<id-da-categoria-2>
 ```
 
 Sem `categoriaIds`, a API retorna todas as notas do usuário autenticado. Erros de aplicação e exceções tratadas explicitamente são retornados como `ProblemDetails`; erros de validação podem incluir mensagens por campo.
+
+---
 
 ## ⚙️ Requisitos para execução local
 
@@ -180,10 +202,11 @@ O projeto API define `UserSecretsId`. A partir da raiz do repositório, configur
 
 ```bash
 dotnet user-secrets set "ConnectionStrings:SqlServer" "<sua-connection-string-do-sql-server>" --project server/src/Api/NoteKeeper.Api.csproj
+
 dotnet user-secrets set "Jwt:SigningKey" "<chave-aleatoria-com-pelo-menos-32-bytes>" --project server/src/Api/NoteKeeper.Api.csproj
 ```
 
-Não salve chaves ou credenciais no repositório.
+**Não salve chaves ou credenciais no repositório.**
 
 O código também lê `LuckyPenny:LicenseKey` da configuração e o atribui à configuração do MediatR. A aplicação não valida essa chave como obrigatória; consulte os termos atuais do MediatR para determinar se ela é necessária para o seu contexto de uso. Se aplicável, configure-a localmente, sem incluí-la no README ou no controle de versão.
 
@@ -209,12 +232,15 @@ npm start
 
 O front-end usa `http://localhost:5146` como URL local da API em `client/src/environments/environment.development.ts`. O Angular CLI serve a aplicação na porta padrão `4200`.
 
+---
+
 ## 🧪 Comandos de build e testes
 
 Comandos definidos para a solução .NET, executados a partir da raiz:
 
 ```bash
 dotnet build server/NoteKeeper.slnx --configuration Release
+
 dotnet test server/NoteKeeper.slnx
 ```
 
@@ -225,17 +251,26 @@ npm run build
 npm test
 ```
 
-O projeto Angular não declara um target de testes no `client/angular.json`; por isso, o script `npm test` existente não está configurado como uma execução de testes Angular no estado atual. Os testes encontrados no repositório estão em `server/tests/NoteKeeper.Tests`.
+**Observação sobre os testes do front-end:** o projeto Angular não declara um target de testes no `client/angular.json`; por isso, o script `npm test` existente não está configurado como uma execução de testes Angular no estado atual. Os testes encontrados no repositório estão em `server/tests/NoteKeeper.Tests`.
 
-## 🧑‍💻 Documentação da API
+---
 
-Com a API em execução, a interface Swagger está disponível em `/swagger` e o documento OpenAPI em `/openapi/v1.json`. Exemplos de requisições estão em `server/src/Api/NoteKeeper.Api.http`.
+## 📚 Documentação da API
+
+Com a API em execução:
+
+- **Swagger UI:** `/swagger`
+- **Documento OpenAPI:** `/openapi/v1.json`
+
+Exemplos de requisições estão em `server/src/Api/NoteKeeper.Api.http`.
 
 O repositório fixa `dotnet-ef` em `server/dotnet-tools.json`. Para restaurar a ferramenta local, execute da raiz:
 
 ```bash
 dotnet tool restore --tool-manifest server/dotnet-tools.json
 ```
+
+---
 
 ## 👩‍💻 Autoria
 
