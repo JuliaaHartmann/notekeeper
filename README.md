@@ -14,6 +14,12 @@
   <img src="https://img.shields.io/badge/Lucide-F56565?logo=lucide&logoColor=white" alt="Lucide">
 </p>
 
+<p align="center">
+  <a href="https://purple-water-077d0920f.6.azurestaticapps.net/">
+    <img src="https://img.shields.io/badge/🌐_ACESSAR_APLICAÇÃO_PUBLICADA-4169A1?style=for-the-badge" alt="Acessar aplicação publicada">
+  </a>
+</p>
+
 ---
 
 ## 📌 Sobre o projeto
